@@ -6,3 +6,6 @@ test-results
 .standalone
 implementation-plan.md
 next-env.d.ts
+
+# generated shadcn registry output (pnpm registry:build)
+/public/r

@@ -82,7 +82,19 @@ src/data/resume/
 
 ## Two Ways to Use
 
-### Path A: Copy the Portable Document Component
+### Path A: Install via the shadcn registry
+
+The portable document is published as the `@shadcv` shadcn registry (`registry.json`, built to `public/r/` and served at `https://demo.shadcv.de/r/{name}.json`):
+
+```sh
+pnpm dlx shadcn@latest add https://demo.shadcv.de/r/resume.json
+# or, once the namespace is in your components.json: registries: { "@shadcv": "https://demo.shadcv.de/r/{name}.json" }
+pnpm dlx shadcn@latest add @shadcv/resume
+```
+
+This installs `components/resume/document/*` plus the shadcn `avatar` and `separator` primitives (the relative `../../ui/*` imports require the default `components/ui` location) and the `cn` and `@base-ui/react` packages. Rebuild the registry after changing the document with `pnpm registry:build` and commit `public/r/`. The registry contains the component code only, never the demo data, portrait or PDFs.
+
+### Path A (alternative): Copy the Portable Document Component
 
 If you have an existing React application (Next.js, Vite, Remix, Astro), you can copy just the resume component without bringing any of the website boilerplate.
 
@@ -350,6 +362,7 @@ The fastest way to deploy your resume is using [Vercel](https://vercel.com):
    pnpm test:browser
    ```
 6. **Deployen**: Das Repository auf Vercel importieren (Node 22, pnpm). Keine Datenbank oder API-Schlüssel erforderlich.
+7. **shadcn-Registry**: Die portable Komponente ist als Registry `@shadcv` verfügbar (`pnpm dlx shadcn@latest add https://demo.shadcv.de/r/resume.json`). Nach Änderungen am Dokument `pnpm registry:build` ausführen und `public/r/` einchecken.
 
 ---
 
